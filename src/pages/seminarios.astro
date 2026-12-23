@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Capa from '../componentes/Capa.astro';
+import { LIVRARIA } from '../dados/site';
+
+const seminarios = await Promise.all(
+  (await getCollection('seminarios'))
+    .sort((a, b) => a.data.ordem - b.data.ordem)
+    .map(async (s) => {
+      const livro = s.data.livro && (await getEntry(s.data.livro));
+      // O Astro só avisa e segue; sem isto, a capa sumiria calada.
+      if (s.data.livro && !livro) throw new Error(`${s.id}: o livro "${s.data.livro.id}" não está em livros.json`);
+      return { ...s, Texto: (await render(s)).Content, livro };
+    }),
+);
+---
+
+<Base titulo="Seminários do Pr. Jayro Kaillo" descricao="Simpósios, seminários e conferências do Pr. Jayro Kaillo sobre liderança, casamento, evangelismo e Bíblia.">
+  <section class="faixa titulo">
+    <h1>Seminários e conferências</h1>
+    <p class="abre">Programas para líderes, casais e a igreja inteira.</p>
+  </section>
+  {seminarios.map(({ id, data, Texto, livro }) => (
+    <article class="faixa seminario" id={id}>
+      <header>
+        <h2>{data.titulo}</h2>
+        <p>{data.formato}. {data.publico}.</p>
+        {livro && (
+          <figure>
+            <Capa livro={livro} sizes="260px" />
+            <figcaption>
+              Livro: {livro.data.naLivraria ? <a href={`${LIVRARIA}/livro/${livro.id}`}>{livro.data.titulo}</a> : livro.data.titulo}
+            </figcaption>
+          </figure>
+        )}
+      </header>
+      <div>
+        <Texto />
+        <h3>O que é tratado</h3>
+        <ul>{data.temas.map((tema) => <li>{tema}</li>)}</ul>
+        <a class="chamar" href="#convite" data-ocasiao={id}>Convidar para {data.titulo}</a>
+      </div>
+    </article>
+  ))}
+</Base>

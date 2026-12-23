@@ -1,0 +1,27 @@
+---
+import { VIDEO } from '../dados/site';
+---
+
+<div class="video">
+  <a href={`https://www.youtube.com/watch?v=${VIDEO.id}`} data-video={VIDEO.id}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>
+    <span>{VIDEO.titulo}</span>
+    <small>Assistir à mensagem</small>
+  </a>
+</div>
+
+<script>
+  // O YouTube só é carregado depois do toque; sem JavaScript, o link abre o vídeo lá.
+  document.querySelector<HTMLAnchorElement>('[data-video]')?.addEventListener('click', (evento) => {
+    if (evento.metaKey || evento.ctrlKey || evento.shiftKey) return;
+    evento.preventDefault();
+    const link = evento.currentTarget as HTMLAnchorElement;
+    const quadro = document.createElement('iframe');
+    quadro.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1`;
+    quadro.title = link.querySelector('span')!.textContent!;
+    quadro.allow = 'autoplay; encrypted-media; fullscreen';
+    quadro.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.replaceWith(quadro);
+    quadro.focus();
+  });
+</script>

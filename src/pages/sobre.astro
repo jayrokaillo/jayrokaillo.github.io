@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import retrato from '../assets/retrato.jpg';
+import multidao from '../assets/multidao.jpg';
+import praca from '../assets/praca.jpg';
+
+const paises = [
+  'Angola', 'Chile', 'Equador', 'Espanha', 'Estados Unidos', 'França', 'Guiné‑Bissau',
+  'Inglaterra', 'Itália', 'Japão', 'Peru', 'Portugal', 'Senegal', 'Venezuela',
+];
+const trajetoria = [
+  ['Desde 2024', 'Pastor presidente e supervisor do campo', 'Ceará-Mirim, RN'],
+  ['2019 a 2023', 'Pastor presidente', 'Guamaré, RN'],
+  ['2014 a 2019', 'Diretor do Departamento de Evangelismo e Missões (DEPEM)', 'Natal e todo o RN'],
+  ['2007 a 2013', 'Coordenador geral de Evangelismo', 'Natal e todo o RN'],
+  ['2004 a 2007', 'Pastor auxiliar e secretário de Evangelismo e Missões', 'Ananindeua, PA'],
+  ['2002 a 2004', 'Pastor auxiliar e presidente da União de Mocidade (UMADEN)', 'Natal, RN'],
+  ['1999 a 2002', 'Pastor titular', 'Tibau do Norte, RN'],
+  ['1997 e 1998', 'Pastor auxiliar', 'Pacajus, CE, e Mossoró, RN'],
+  ['1995 e 1996', 'Pastor titular', 'Pipa e São Gonçalo do Amarante, RN'],
+  ['1988 a 1994', 'Cooperador, evangelista e dirigente de congregação', 'Natal, RN'],
+];
+---
+
+<Base titulo="Sobre o Pr. Jayro Kaillo" descricao="Quem é o Pr. Jayro Kaillo: ministério, formação, família e países onde pregou.">
+  <section class="faixa sobre">
+    <div>
+      <h1>Sobre o pastor</h1>
+      <p class="abre">Jayro Kaillo é pastor presidente da Assembleia de Deus em Ceará-Mirim, no Rio Grande do Norte, e supervisor do campo. Prega desde 1988.</p>
+      <p>É licenciado em Pedagogia, bacharel em Teologia e terapeuta de casais. Como ministro do Evangelho, é membro da CEMADERN, a convenção de ministros da Assembleia de Deus no estado, e da CGADB, a convenção geral no Brasil.</p>
+      <p>Fala sobre família, juventude e liderança em congressos, seminários, simpósios e escolas bíblicas de obreiros, e prega em campanhas evangelísticas.</p>
+      <p>É casado com Socorro Kaillo e pai de Victor e Wesley.</p>
+    </div>
+    <Image src={retrato} alt="Pr. Jayro Kaillo ao microfone" widths={[280, 420]} sizes="(max-width: 860px) 60vw, 380px" loading="eager" />
+  </section>
+
+  <section class="faixa nevoa">
+    <h2>Trajetória na Assembleia de Deus</h2>
+    <ol class="trajetoria">
+      {trajetoria.map(([anos, cargo, lugar]) => <li><span>{anos}</span><strong>{cargo}</strong><span>{lugar}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="faixa noite">
+    <h2>Onde já pregou</h2>
+    <p class="paises">Em todos os estados do Brasil e em países como {paises.slice(0, -1).join(', ')} e {paises.at(-1)}.</p>
+  </section>
+
+  <div class="par faixa">
+    <Image src={multidao} alt="O pastor prega em um ginásio lotado" widths={[480, 812]} sizes="(max-width: 860px) 100vw, 58vw" />
+    <Image src={praca} alt="O pastor fala a uma multidão à noite" widths={[480, 720]} sizes="(max-width: 860px) 100vw, 42vw" />
+  </div>
+
+  <section class="faixa vivendo">
+    <h2>Vivendo pela Palavra</h2>
+    <div>
+      <p>O apóstolo Pedro disse em sua epístola: “Vós, porém, sois raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus, a fim de proclamardes as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz” (1 Pedro 2:9).</p>
+      <p>A igreja precisa exercer seu ministério de sacerdote, vivendo para Deus em função do povo; deve se comportar como rei, buscando identificar as necessidades do povo e supri-las; e não se esquecer de ser profeta nesta geração, proclamando as verdades sagradas que servem de confronto a um mundo perdido e distante de Deus.</p>
+    </div>
+  </section>
+</Base>

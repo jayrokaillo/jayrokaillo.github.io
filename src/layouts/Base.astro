@@ -1,0 +1,57 @@
+---
+import '../estilo.css';
+import { getImage } from 'astro:assets';
+import abertura from '../assets/abertura.jpg';
+import Convite from '../componentes/Convite.astro';
+import { LIVRARIA } from '../dados/site';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  convite?: boolean;
+}
+const { titulo, descricao, convite = true } = Astro.props;
+const menu = [
+  ['Sobre', '/sobre/'],
+  ['Seminários', '/seminarios/'],
+  ['Livros', '/livros/'],
+];
+const previa = await getImage({ src: abertura, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
+const endereco = new URL(Astro.url.pathname, Astro.site);
+const naoExiste = Astro.url.pathname.startsWith('/404');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#0f1d30" />
+    {naoExiste ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={endereco} />}
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {!naoExiste && <meta property="og:url" content={endereco} />}
+    <meta property="og:image" content={new URL(previa.src, Astro.site)} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class="topo faixa">
+      <a class="marca" href="/">Jayro Kaillo</a>
+      <nav aria-label="Principal">
+        {menu.map(([nome, url]) => <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{nome}</a>)}
+        {convite && <a class="convidar" href="#convite">Convidar</a>}
+      </nav>
+    </header>
+    <main id="conteudo"><slot /></main>
+    {convite && <Convite />}
+    <footer class="rodape faixa">
+      <p>Glorificar ao Senhor, pregar o Evangelho.</p>
+      <p><a href={LIVRARIA}>Livraria Kaillo</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import contato from '../dados/contato.json';
+
+const seminarios = (await getCollection('seminarios')).sort((a, b) => a.data.ordem - b.data.ordem);
+// Sem número confirmado, o WhatsApp abre e pede que a pessoa escolha o contato.
+// scripts/pendencias.mjs não deixa publicar nesse estado.
+const { whatsapp, email } = contato as { whatsapp: string | null; email: string | null };
+---
+
+<section class="convite faixa" id="convite">
+  <div>
+    <h2>Convide o Pr. Jayro para a sua igreja</h2>
+    <p>Preencha o que já souber. A mensagem abre pronta no seu WhatsApp, e você confere antes de enviar.</p>
+    {email && <p>Se preferir, escreva para <a href={`mailto:${email}`}>{email}</a>.</p>}
+  </div>
+  <form action={`https://wa.me/${whatsapp ?? ''}`} method="get" target="_blank" rel="noopener">
+    <input type="hidden" name="text" value="Olá, pastor Jayro. Quero convidá-lo para a nossa igreja." />
+    <label class="largo">
+      Ocasião
+      <select data-campo="Ocasião">
+        <option>Culto ou pregação</option>
+        {seminarios.map(({ id, data }) => <option data-id={id}>{data.formato} {data.titulo}</option>)}
+      </select>
+    </label>
+    <label>Igreja <input data-campo="Igreja" autocomplete="organization" /></label>
+    <label>Cidade e estado <input data-campo="Cidade" /></label>
+    <label>Data ou mês previsto <input data-campo="Data" /></label>
+    <label>Seu nome <input data-campo="Nome" autocomplete="name" /></label>
+    <button class="botao">Abrir no WhatsApp</button>
+    <p class="nota">Este site não guarda o que você escreve aqui.</p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#convite form')!;
+  const texto = form.querySelector<HTMLInputElement>('[name=text]')!;
+  const abertura = texto.value;
+
+  form.addEventListener('submit', () => {
+    const linhas = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-campo]')]
+      .filter((campo) => campo.value.trim())
+      .map((campo) => `${campo.dataset.campo}: ${campo.value.trim()}`);
+    texto.value = [abertura, '', ...linhas].join('\n');
+  });
+
+  // O link de cada seminário já deixa a ocasião escolhida.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-ocasiao]')) {
+    link.addEventListener('click', () => {
+      const opcao = form.querySelector<HTMLOptionElement>(`[data-id="${link.dataset.ocasiao}"]`);
+      if (opcao) opcao.selected = true;
+    });
+  }
+</script>
