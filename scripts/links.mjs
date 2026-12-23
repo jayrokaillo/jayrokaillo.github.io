@@ -1,12 +1,15 @@
 // Confere o site gerado em dist/: páginas, imagens e âncoras. Com --externos, também os outros sites.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const raiz = new URL('../dist/', import.meta.url).pathname;
+const raiz = fileURLToPath(new URL('../dist/', import.meta.url));
 const site = 'https://jayrokaillo.github.io';
 const paginas = readdirSync(raiz, { recursive: true }).filter((f) => f.endsWith('.html'));
 const html = new Map(paginas.map((f) => [join(raiz, f), readFileSync(join(raiz, f), 'utf8')]));
 const erros = [];
+// O link do convite leva o telefone, que não pode aparecer em log.
+const semTelefone = (url) => url.replace(/\d{8,}/g, '[telefone]');
 const externos = new Set();
 let conferidos = 0;
 
@@ -35,8 +38,8 @@ if (process.argv.includes('--externos')) {
   await Promise.all(
     [...externos].map(async (url) => {
       const r = await fetch(url, { signal: AbortSignal.timeout(20000) }).catch((e) => ({ ok: false, status: e.message }));
-      console.log(`${r.status} ${url}`);
-      if (!r.ok) erros.push(`${url}: ${r.status}`);
+      console.log(`${r.status} ${semTelefone(url)}`);
+      if (!r.ok) erros.push(`${semTelefone(url)}: ${r.status}`);
     }),
   );
 }

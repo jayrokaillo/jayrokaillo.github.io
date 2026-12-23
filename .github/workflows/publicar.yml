@@ -3,13 +3,14 @@ name: Publicar
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -22,15 +23,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run pendencias
       - run: npm run build
       - run: npm run links
-      - uses: actions/upload-pages-artifact@v5
+      # No PR, só confere se o site gera. A trava vale para publicar.
+      - if: github.event_name != 'pull_request'
+        run: npm run pendencias
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   publicar:
     needs: gerar
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

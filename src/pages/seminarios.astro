@@ -12,7 +12,7 @@ const seminarios = await Promise.all(
 <Base titulo="Seminários do Pr. Jayro Kaillo" descricao="Simpósios, seminários e conferências do Pr. Jayro Kaillo sobre liderança, família, evangelismo e Bíblia.">
   <section class="faixa titulo">
     <h1>Seminários e conferências</h1>
-    <p class="abre">Cinco programas para líderes, famílias e a igreja inteira.</p>
+    <p class="abre">Programas para líderes, famílias e a igreja inteira.</p>
   </section>
   {seminarios.map(({ id, data, Texto }) => (
     <article class="faixa seminario" id={id}>
@@ -24,7 +24,7 @@ const seminarios = await Promise.all(
         <Texto />
         <h3>O que é tratado</h3>
         <ul>{data.temas.map((tema) => <li>{tema}</li>)}</ul>
-        <a href="#convite" data-ocasiao={id} aria-label={`Convidar para ${data.titulo}`}>Convidar para este evento</a>
+        <a href="#convite" data-ocasiao={id}>Convidar para {data.titulo}</a>
       </div>
     </article>
   ))}
