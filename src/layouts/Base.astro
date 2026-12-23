@@ -2,8 +2,7 @@
 import '../estilo.css';
 import { getImage } from 'astro:assets';
 import abertura from '../assets/abertura.jpg';
-import Convite from '../componentes/Convite.astro';
-import { LIVRARIA } from '../dados/site';
+import { CONVITE, LIVRARIA, noWhatsapp } from '../dados/site';
 
 interface Props {
   titulo: string;
@@ -44,11 +43,15 @@ const naoExiste = Astro.url.pathname.startsWith('/404');
       <a class="marca" href="/">Jayro Kaillo</a>
       <nav aria-label="Principal">
         {menu.map(([nome, url]) => <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{nome}</a>)}
-        {convite && <a class="convidar" href="#convite">Convidar</a>}
+        {convite && <a class="convidar" href={CONVITE} target="_blank" rel="noopener">Convidar</a>}
       </nav>
     </header>
     <main id="conteudo"><slot /></main>
-    {convite && <Convite />}
+    {convite && (
+      <div class="contato faixa">
+        <a class="botao" href={noWhatsapp('Olá, pastor Jayro.')} target="_blank" rel="noopener">Contato pelo WhatsApp</a>
+      </div>
+    )}
     <footer class="rodape faixa">
       <p>Glorificar ao Senhor, pregar o Evangelho.</p>
       <p><a href={LIVRARIA}>Livraria Kaillo</a></p>

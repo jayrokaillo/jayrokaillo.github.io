@@ -18,7 +18,7 @@ npm run dev
 
 - Livros: `src/content/livros.json`, com a capa em `src/assets/capas/`. O `id` é o mesmo endereço do livro na Livraria. Com `naLivraria: false`, o livro só aparece ao lado do evento dele, sem link.
 - Seminários: um arquivo por evento em `src/content/seminarios/`.
-- WhatsApp e e-mail: `src/dados/contato.json`.
+- WhatsApp: `src/dados/contato.json`.
 - Biografia: `src/pages/sobre.astro`.
 - `img/` guarda cartazes, fotos e um vídeo do site antigo. Nada ali vai para o site.
 - Perguntas ao pastor: `src/dados/pendencias.json`. Marque `resolvida` quando ele responder.

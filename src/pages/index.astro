@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Livro from '../componentes/Livro.astro';
 import Video from '../componentes/Video.astro';
+import { CONVITE } from '../dados/site';
 import abertura from '../assets/abertura.jpg';
 import pregando from '../assets/pregando.jpg';
 
@@ -18,7 +19,7 @@ const livros = (await getCollection('livros', ({ data }) => data.naLivraria)).so
       <h1>Pr. Jayro Kaillo</h1>
       <p>Desde 1988 prega a Palavra de Deus em todos os estados do Brasil e em outros países.</p>
       <div class="acoes">
-        <a class="botao" href="#convite">Convidar o pastor</a>
+        <a class="botao" href={CONVITE} target="_blank" rel="noopener">Convidar o pastor</a>
         <a href="/seminarios/">Ver os seminários</a>
       </div>
     </div>
