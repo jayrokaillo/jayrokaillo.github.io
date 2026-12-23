@@ -14,7 +14,7 @@
   {
     "id": "casamento",
     "pergunta": "Viva um Casamento com Sucesso: o resumo está correto? O texto vem da introdução, do prefácio e da contracapa do livro, e os temas são os sete capítulos.",
-    "impedePublicar": false,
+    "impedePublicar": true,
     "resolvida": false
   },
   {
@@ -52,7 +52,7 @@
   },
   {
     "id": "livros",
-    "pergunta": "Uma Visita no Deserto, Educação: Teus Filhos em Tuas Mãos e Liderança Eficaz em Tempos Difíceis estão no currículo, mas não na Livraria. Ainda são vendidos? Por ora, ficaram de fora.",
+    "pergunta": "Uma Visita no Deserto, Educação: Teus Filhos em Tuas Mãos e Liderança Eficaz em Tempos Difíceis estão no currículo, mas não na Livraria. Ainda são vendidos? Por ora, só a capa de Liderança Eficaz aparece, no simpósio, sem link.",
     "impedePublicar": false,
     "resolvida": false
   },
@@ -74,5 +74,11 @@
     "impedePublicar": false,
     "resolvida": true,
     "resposta": "Bacharel em Teologia, confirmado pelo Victor em 23/12/2026."
+  },
+  {
+    "id": "livro-edificados",
+    "pergunta": "Edificados pela Palavra tem livro? Os outros três eventos mostram a capa do seu.",
+    "impedePublicar": false,
+    "resolvida": false
   }
 ]

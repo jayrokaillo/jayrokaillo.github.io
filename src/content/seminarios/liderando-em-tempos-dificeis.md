@@ -3,6 +3,7 @@ ordem: 1
 titulo: Liderando em Tempos Difíceis
 formato: Simpósio
 publico: Para obreiros e líderes
+livro: lideranca-eficaz-em-tempos-dificeis
 temas:
   - "Liderar no sentido bíblico"
   - "O obreiro como exemplo do rebanho"

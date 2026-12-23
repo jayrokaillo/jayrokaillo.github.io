@@ -7,11 +7,12 @@ import { LIVRARIA } from '../dados/site';
 const seminarios = await Promise.all(
   (await getCollection('seminarios'))
     .sort((a, b) => a.data.ordem - b.data.ordem)
-    .map(async (s) => ({
-      ...s,
-      Texto: (await render(s)).Content,
-      livro: s.data.livro && (await getEntry(s.data.livro)),
-    })),
+    .map(async (s) => {
+      const livro = s.data.livro && (await getEntry(s.data.livro));
+      // O Astro só avisa e segue; sem isto, a capa sumiria calada.
+      if (s.data.livro && !livro) throw new Error(`${s.id}: o livro "${s.data.livro.id}" não está em livros.json`);
+      return { ...s, Texto: (await render(s)).Content, livro };
+    }),
 );
 ---
 
@@ -26,10 +27,12 @@ const seminarios = await Promise.all(
         <h2>{data.titulo}</h2>
         <p>{data.formato}. {data.publico}.</p>
         {livro && (
-          <a class="base" href={`${LIVRARIA}/livro/${livro.id}`}>
+          <figure>
             <Image src={livro.data.capa} alt="" widths={[260, 520]} sizes="260px" />
-            Ver o livro na Livraria
-          </a>
+            <figcaption>
+              Livro: {livro.data.naLivraria ? <a href={`${LIVRARIA}/livro/${livro.id}`}>{livro.data.titulo}</a> : livro.data.titulo}
+            </figcaption>
+          </figure>
         )}
       </header>
       <div>

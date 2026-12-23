@@ -95,8 +95,8 @@ a:hover { text-decoration-thickness: 2px; }
 .seminario + .seminario { padding-top: 0; }
 .seminario header p { color: var(--suave); }
 .seminario h3 { font: 600 18px var(--texto); letter-spacing: 0; margin-top: 28px; }
-.seminario .base { display: block; width: 260px; max-width: 100%; margin-top: 24px; }
-.seminario .base img { width: 100%; margin-bottom: 10px; }
+.seminario figure { margin: 24px 0 0; }
+.seminario figure img { width: auto; max-width: min(260px, 100%); max-height: 330px; margin-bottom: 10px; }
 .seminario .chamar { display: inline-block; margin-top: 20px; }
 .seminario ul { list-style: disc; padding-left: 1.1em; margin: 8px 0 0; }
 .seminario li { padding: 3px 0; }

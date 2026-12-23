@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Livro from '../componentes/Livro.astro';
 
-const livros = (await getCollection('livros')).sort((a, b) => a.data.ordem - b.data.ordem);
+const livros = (await getCollection('livros', ({ data }) => data.naLivraria)).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
 <Base titulo="Livros do Pr. Jayro Kaillo" descricao="Livros do Pr. Jayro Kaillo sobre liderança, casamento, discipulado e vida cristã, à venda na Livraria Kaillo.">

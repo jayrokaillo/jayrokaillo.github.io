@@ -8,7 +8,7 @@ import abertura from '../assets/abertura.jpg';
 import pregando from '../assets/pregando.jpg';
 
 const seminarios = (await getCollection('seminarios')).sort((a, b) => a.data.ordem - b.data.ordem);
-const livros = (await getCollection('livros')).sort((a, b) => a.data.ordem - b.data.ordem).slice(0, 4);
+const livros = (await getCollection('livros', ({ data }) => data.naLivraria)).sort((a, b) => a.data.ordem - b.data.ordem).slice(0, 4);
 ---
 
 <Base titulo="Pr. Jayro Kaillo" descricao="Pregações, seminários e livros do Pr. Jayro Kaillo. Convide o pastor para a sua igreja.">

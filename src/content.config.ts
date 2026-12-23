@@ -10,10 +10,12 @@ const livros = defineCollection({
       id: z.string(),
       ordem: z.number(),
       titulo: z.string(),
-      subtitulo: z.string(),
+      subtitulo: z.string().optional(),
       capa: image(),
       // Capa sem cenário em volta: aparece inteira, sem corte.
       chapada: z.boolean().default(false),
+      // Fora da Livraria: não entra na página Livros e aparece sem link.
+      naLivraria: z.boolean().default(true),
     }),
 });
 
@@ -25,7 +27,7 @@ const seminarios = defineCollection({
     formato: z.enum(['Simpósio', 'Seminário', 'Conferência']),
     publico: z.string(),
     temas: z.array(z.string()).min(1),
-    // Livro em que o evento se baseia: aparece ao lado, com link para a Livraria.
+    // Livro em que o evento se baseia: a capa aparece ao lado.
     livro: reference('livros').optional(),
   }),
 });

@@ -65,5 +65,12 @@
     "subtitulo": "Simpósio: estudo, comunhão e transformação",
     "capa": "../assets/capas/revista-valorizando-a-ebd.jpg",
     "chapada": true
+  },
+  {
+    "id": "lideranca-eficaz-em-tempos-dificeis",
+    "ordem": 10,
+    "titulo": "Liderança Eficaz em Tempos Difíceis",
+    "capa": "../assets/capas/lideranca-eficaz-em-tempos-dificeis.jpg",
+    "naLivraria": false
   }
 ]

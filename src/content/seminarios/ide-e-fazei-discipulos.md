@@ -3,6 +3,7 @@ ordem: 3
 titulo: Ide e Fazei Discípulos
 formato: Seminário
 publico: Para toda a igreja
+livro: ide-e-fazei-discipulos
 temas:
   - "Treinamento evangelístico: um encontro de 120 minutos"
   - "Conferência bíblica: duas noites, e cada participante leva um convidado que não é evangélico"

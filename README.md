@@ -16,7 +16,7 @@ npm run dev
 
 ## Onde mudar
 
-- Livros: `src/content/livros.json`, com a capa em `src/assets/capas/`. O `id` é o mesmo endereço do livro na Livraria.
+- Livros: `src/content/livros.json`, com a capa em `src/assets/capas/`. O `id` é o mesmo endereço do livro na Livraria. Com `naLivraria: false`, o livro só aparece ao lado do evento dele, sem link.
 - Seminários: um arquivo por evento em `src/content/seminarios/`.
 - WhatsApp e e-mail: `src/dados/contato.json`.
 - Biografia: `src/pages/sobre.astro`.
