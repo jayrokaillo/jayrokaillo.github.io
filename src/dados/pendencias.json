@@ -9,25 +9,29 @@
     "id": "seminarios",
     "pergunta": "Os resumos de Liderando em Tempos Difíceis, Ide e Fazei Discípulos e Edificados pela Palavra estão corretos? Em 23/12/2026 o pastor tirou Na Casa do Odre e trocou Família Melhor por Viva um Casamento com Sucesso, sem comentar os outros.",
     "impedePublicar": true,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "O pastor viu as páginas Sobre e Seminários e aprovou, segundo o Victor, em 23/12/2026."
   },
   {
     "id": "casamento",
     "pergunta": "Viva um Casamento com Sucesso: o resumo está correto? O texto vem da introdução, do prefácio e da contracapa do livro, e os temas são os sete capítulos.",
     "impedePublicar": true,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "O pastor viu as páginas Sobre e Seminários e aprovou, segundo o Victor, em 23/12/2026."
   },
   {
     "id": "conferencia",
     "pergunta": "A conferência Edificados pela Palavra é mesmo separada de Ide e Fazei Discípulos? No site antigo as duas repetem o mesmo texto.",
     "impedePublicar": true,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "O pastor viu as páginas Sobre e Seminários e aprovou, segundo o Victor, em 23/12/2026."
   },
   {
     "id": "biografia",
     "pergunta": "O pastor confere a página Sobre, refeita em 23/12/2026 a partir do currículo dele?",
     "impedePublicar": true,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "O pastor viu as páginas Sobre e Seminários e aprovou, segundo o Victor, em 23/12/2026."
   },
   {
     "id": "funcao",
