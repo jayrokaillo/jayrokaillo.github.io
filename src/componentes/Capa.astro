@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+// Mesmo padrão da Livraria: moldura quadrada, com a capa centralizada.
+const { livro, sizes } = Astro.props as { livro: CollectionEntry<'livros'>; sizes: string };
+const { capa, chapada } = livro.data;
+---
+
+<span class:list={['capa', { chapada }]}><Image src={capa} alt="" widths={[240, 360, 540]} sizes={sizes} /></span>

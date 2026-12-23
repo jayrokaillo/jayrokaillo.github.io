@@ -71,6 +71,7 @@
     "ordem": 10,
     "titulo": "Liderança Eficaz em Tempos Difíceis",
     "capa": "../assets/capas/lideranca-eficaz-em-tempos-dificeis.jpg",
+    "chapada": true,
     "naLivraria": false
   }
 ]

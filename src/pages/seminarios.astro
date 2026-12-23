@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Capa from '../componentes/Capa.astro';
 import { LIVRARIA } from '../dados/site';
 
 const seminarios = await Promise.all(
@@ -28,7 +28,7 @@ const seminarios = await Promise.all(
         <p>{data.formato}. {data.publico}.</p>
         {livro && (
           <figure>
-            <Image src={livro.data.capa} alt="" widths={[260, 520]} sizes="260px" />
+            <Capa livro={livro} sizes="260px" />
             <figcaption>
               Livro: {livro.data.naLivraria ? <a href={`${LIVRARIA}/livro/${livro.id}`}>{livro.data.titulo}</a> : livro.data.titulo}
             </figcaption>
