@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { LIVRARIA } from '../dados/site';
+
+const { livro } = Astro.props as { livro: CollectionEntry<'livros'> };
+const { titulo, subtitulo, capa, chapada } = livro.data;
+---
+
+<li class="livro">
+  <a href={`${LIVRARIA}/livro/${livro.id}`}>
+    <span class:list={['capa', { chapada }]}><Image src={capa} alt="" widths={[240, 360, 540]} sizes="(max-width: 700px) 45vw, 360px" /></span>
+    <strong>{titulo}</strong>
+  </a>
+  <p>{subtitulo}</p>
+</li>

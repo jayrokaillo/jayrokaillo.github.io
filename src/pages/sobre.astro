@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import retrato from '../assets/retrato.jpg';
+import multidao from '../assets/multidao.jpg';
+import praca from '../assets/praca.jpg';
+
+const paises = ['Angola', 'Equador', 'Espanha', 'França', 'Guiné‑Bissau', 'Japão', 'Peru', 'Portugal', 'Senegal', 'Venezuela'];
+---
+
+<Base titulo="Sobre o Pr. Jayro Kaillo" descricao="Quem é o Pr. Jayro Kaillo: ministério, formação, família e países onde pregou.">
+  <section class="faixa sobre">
+    <div>
+      <h1>Sobre o pastor</h1>
+      <p class="abre">Jayro Kaillo é ministro do Evangelho, licenciado em Pedagogia e com curso avançado em Teologia. É casado com Socorro Kaillo e pai de Victor e Wesley.</p>
+      <p>Pastoreou igrejas no Rio Grande do Norte, seu estado de origem, e foi pastor auxiliar na Assembleia de Deus em Ananindeua, no Pará.</p>
+      <p>Presidiu a UMADEN, a União de Mocidade da Assembleia de Deus em Natal, e dirigiu o DEPEM, o Departamento de Evangelismo e Missões da Assembleia de Deus no Rio Grande do Norte.</p>
+      <p>Prega em eventos de evangelismo e de edificação da igreja, e dá seminários de missões e para jovens, famílias e obreiros.</p>
+    </div>
+    <Image src={retrato} alt="Pr. Jayro Kaillo ao microfone" widths={[280, 420]} sizes="(max-width: 700px) 60vw, 380px" loading="eager" />
+  </section>
+
+  <section class="faixa noite">
+    <h2>Onde já pregou</h2>
+    <p class="paises">Em todo o Brasil e em {paises.slice(0, -1).join(', ')} e {paises.at(-1)}.</p>
+  </section>
+
+  <div class="par faixa">
+    <Image src={multidao} alt="O pastor prega em um ginásio lotado" widths={[480, 812]} sizes="(max-width: 700px) 100vw, 58vw" />
+    <Image src={praca} alt="O pastor fala a uma multidão à noite" widths={[480, 720]} sizes="(max-width: 700px) 100vw, 42vw" />
+  </div>
+
+  <section class="faixa vivendo">
+    <h2>Vivendo pela Palavra</h2>
+    <div>
+      <p>O apóstolo Pedro disse em sua epístola: “Vós, porém, sois raça eleita, sacerdócio real, nação santa, povo de propriedade exclusiva de Deus, a fim de proclamardes as virtudes daquele que vos chamou das trevas para a sua maravilhosa luz” (1 Pedro 2:9).</p>
+      <p>A igreja precisa exercer seu ministério de sacerdote, vivendo para Deus em função do povo; deve se comportar como rei, buscando identificar as necessidades do povo e supri-las; e não se esquecer de ser profeta nesta geração, proclamando as verdades sagradas que servem de confronto a um mundo perdido e distante de Deus.</p>
+    </div>
+  </section>
+</Base>

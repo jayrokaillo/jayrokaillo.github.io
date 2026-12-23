@@ -1,0 +1,69 @@
+[
+  {
+    "id": "servir-com-proposito",
+    "ordem": 1,
+    "titulo": "Servir com Propósito",
+    "subtitulo": "Um chamado a liderar com excelência para a glória de Deus e o crescimento do Reino",
+    "capa": "../assets/capas/servir-com-proposito.jpg"
+  },
+  {
+    "id": "o-efode-de-gideao",
+    "ordem": 2,
+    "titulo": "O Éfode de Gideão",
+    "subtitulo": "As armadilhas invisíveis da liderança espiritual",
+    "capa": "../assets/capas/o-efode-de-gideao.jpg",
+    "chapada": true
+  },
+  {
+    "id": "estar-em-cristo",
+    "ordem": 3,
+    "titulo": "Estar em Cristo",
+    "subtitulo": "Rendição total",
+    "capa": "../assets/capas/estar-em-cristo.jpg"
+  },
+  {
+    "id": "viva-um-casamento-com-sucesso",
+    "ordem": 4,
+    "titulo": "Viva um Casamento com Sucesso",
+    "subtitulo": "7 conselhos para fortalecer sua vida conjugal",
+    "capa": "../assets/capas/viva-um-casamento-com-sucesso.jpg"
+  },
+  {
+    "id": "devocional-viva-um-casamento",
+    "ordem": 5,
+    "titulo": "Devocional Viva um Casamento com Sucesso",
+    "subtitulo": "48 práticas para o crescimento conjugal",
+    "capa": "../assets/capas/devocional-viva-um-casamento.jpg"
+  },
+  {
+    "id": "ide-e-fazei-discipulos",
+    "ordem": 6,
+    "titulo": "Ide e Fazei Discípulos",
+    "subtitulo": "A missão de um discípulo é fazer outros discípulos",
+    "capa": "../assets/capas/ide-e-fazei-discipulos.jpg",
+    "chapada": true
+  },
+  {
+    "id": "inveja-mata",
+    "ordem": 7,
+    "titulo": "Inveja Mata",
+    "subtitulo": "Cuidado com isso!",
+    "capa": "../assets/capas/inveja-mata.jpg",
+    "chapada": true
+  },
+  {
+    "id": "jovens-fortes",
+    "ordem": 8,
+    "titulo": "Jovens Fortes",
+    "subtitulo": "Com Bernardo Johnson",
+    "capa": "../assets/capas/jovens-fortes.jpg"
+  },
+  {
+    "id": "revista-valorizando-a-ebd",
+    "ordem": 9,
+    "titulo": "Revista Valorizando a EBD",
+    "subtitulo": "Simpósio: estudo, comunhão e transformação",
+    "capa": "../assets/capas/revista-valorizando-a-ebd.jpg",
+    "chapada": true
+  }
+]

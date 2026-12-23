@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Livro from '../componentes/Livro.astro';
+import Video from '../componentes/Video.astro';
+import abertura from '../assets/abertura.jpg';
+import pregando from '../assets/pregando.jpg';
+
+const seminarios = (await getCollection('seminarios')).sort((a, b) => a.data.ordem - b.data.ordem);
+const livros = (await getCollection('livros')).sort((a, b) => a.data.ordem - b.data.ordem).slice(0, 4);
+---
+
+<Base titulo="Pr. Jayro Kaillo" descricao="Pregações, seminários e livros do Pr. Jayro Kaillo. Convide o pastor para a sua igreja.">
+  <section class="abertura">
+    <Image src={abertura} alt="Pr. Jayro Kaillo, de terno e gravata, com os olhos fechados e o rosto erguido" widths={[640, 960, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="faixa">
+      <h1>Pr. Jayro Kaillo</h1>
+      <p>Há mais de 30 anos prega a Palavra de Deus em igrejas do Brasil e de outros países.</p>
+      <div class="acoes">
+        <a class="botao" href="#convite">Convidar o pastor</a>
+        <a href="/seminarios/">Ver os seminários</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <h2>Seminários para a sua igreja</h2>
+    <ul class="programa">
+      {seminarios.map(({ id, data }) => (
+        <li><a href={`/seminarios/#${id}`}>{data.titulo}</a><span>{data.formato}</span><span>{data.publico}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <figure class="larga">
+    <Image src={pregando} alt="O pastor prega à noite para uma multidão ao ar livre" widths={[640, 960, 1318]} sizes="100vw" />
+  </figure>
+
+  <section class="faixa versiculo">
+    <blockquote>
+      <p>Procura apresentar-te a Deus aprovado, como obreiro que não tem de que se envergonhar, que maneja bem a palavra da verdade.</p>
+      <cite>2 Timóteo 2:15</cite>
+    </blockquote>
+  </section>
+
+  <section class="faixa nevoa mensagem" id="mensagem">
+    <div>
+      <h2>Ouça uma mensagem</h2>
+      <p>O vídeo abre aqui mesmo, pelo YouTube.</p>
+    </div>
+    <Video />
+  </section>
+
+  <section class="faixa">
+    <div class="cabeca"><h2>Livros</h2><a href="/livros/">Ver todos os livros</a></div>
+    <ul class="estante">{livros.map((livro) => <Livro livro={livro} />)}</ul>
+  </section>
+</Base>

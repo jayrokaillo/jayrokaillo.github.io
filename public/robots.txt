@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jayrokaillo.github.io/sitemap.xml

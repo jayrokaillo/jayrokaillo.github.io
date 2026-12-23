@@ -1,0 +1,62 @@
+[
+  {
+    "id": "contato",
+    "pergunta": "O WhatsApp do convite, aprovado pelo Victor, ainda está ativo? Algum e-mail pode aparecer? Por ora, o site não mostra e-mail.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "seminarios",
+    "pergunta": "Quais dos cinco eventos o pastor ainda oferece, e os resumos novos estão corretos?",
+    "impedePublicar": true,
+    "resolvida": false
+  },
+  {
+    "id": "conferencia",
+    "pergunta": "A conferência Edificados pela Palavra é mesmo separada de Ide e Fazei Discípulos? No site antigo as duas repetem o mesmo texto.",
+    "impedePublicar": true,
+    "resolvida": false
+  },
+  {
+    "id": "biografia",
+    "pergunta": "O pastor confere a página Sobre: cargos, países e tempo de ministério?",
+    "impedePublicar": true,
+    "resolvida": false
+  },
+  {
+    "id": "funcao",
+    "pergunta": "Qual é a função atual? O site antigo diz pastor em Guamaré numa página e diretor do DEPEM em outra. Por ora, o site não diz.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "paises",
+    "pergunta": "Itália e Chile entram na lista de países? Cada um aparece em só uma das fontes. Por ora, ficaram de fora.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "convencoes",
+    "pergunta": "Pode citar a filiação à CEMADERN e à CGADB? Só a Livraria cita.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "livros",
+    "pergunta": "Uma Visita no Deserto, Liderando em Tempos Difíceis, Educação: Teus Filhos em Tuas Mãos, Família Melhor e Edificados pela Palavra ainda estão disponíveis? Não estão na Livraria e ficaram de fora.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "depoimentos",
+    "pergunta": "Os autores dos depoimentos sobre Inveja Mata autorizam o uso? Por ora, ficaram de fora.",
+    "impedePublicar": false,
+    "resolvida": false
+  },
+  {
+    "id": "palestrantes",
+    "pergunta": "Podemos citar os outros palestrantes dos seminários? Por ora, ficaram de fora.",
+    "impedePublicar": false,
+    "resolvida": false
+  }
+]

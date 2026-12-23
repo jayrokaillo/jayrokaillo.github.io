@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const seminarios = await Promise.all(
+  (await getCollection('seminarios'))
+    .sort((a, b) => a.data.ordem - b.data.ordem)
+    .map(async (s) => ({ ...s, Texto: (await render(s)).Content })),
+);
+---
+
+<Base titulo="Seminários do Pr. Jayro Kaillo" descricao="Simpósios, seminários e conferências do Pr. Jayro Kaillo sobre liderança, família, evangelismo e Bíblia.">
+  <section class="faixa titulo">
+    <h1>Seminários e conferências</h1>
+    <p class="abre">Cinco programas para líderes, famílias e a igreja inteira.</p>
+  </section>
+  {seminarios.map(({ id, data, Texto }) => (
+    <article class="faixa seminario" id={id}>
+      <header>
+        <h2>{data.titulo}</h2>
+        <p>{data.formato}. {data.publico}.</p>
+      </header>
+      <div>
+        <Texto />
+        <h3>O que é tratado</h3>
+        <ul>{data.temas.map((tema) => <li>{tema}</li>)}</ul>
+        <a href="#convite" data-ocasiao={id} aria-label={`Convidar para ${data.titulo}`}>Convidar para este evento</a>
+      </div>
+    </article>
+  ))}
+</Base>
