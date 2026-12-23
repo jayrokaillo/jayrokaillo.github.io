@@ -1,5 +1,5 @@
 ---
-ordem: 5
+ordem: 4
 titulo: Edificados pela Palavra
 formato: Conferência
 publico: Para a igreja e seus convidados

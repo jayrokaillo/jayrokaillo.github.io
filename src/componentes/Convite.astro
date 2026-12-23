@@ -44,7 +44,7 @@ const { whatsapp, email } = contato as { whatsapp: string | null; email: string 
     texto.value = [abertura, '', ...linhas].join('\n');
   });
 
-  // "Convidar para este seminário" já deixa a ocasião escolhida.
+  // O link de cada seminário já deixa a ocasião escolhida.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-ocasiao]')) {
     link.addEventListener('click', () => {
       const opcao = form.querySelector<HTMLOptionElement>(`[data-id="${link.dataset.ocasiao}"]`);

@@ -1,30 +1,42 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { LIVRARIA } from '../dados/site';
 
 const seminarios = await Promise.all(
   (await getCollection('seminarios'))
     .sort((a, b) => a.data.ordem - b.data.ordem)
-    .map(async (s) => ({ ...s, Texto: (await render(s)).Content })),
+    .map(async (s) => ({
+      ...s,
+      Texto: (await render(s)).Content,
+      livro: s.data.livro && (await getEntry(s.data.livro)),
+    })),
 );
 ---
 
-<Base titulo="Seminários do Pr. Jayro Kaillo" descricao="Simpósios, seminários e conferências do Pr. Jayro Kaillo sobre liderança, família, evangelismo e Bíblia.">
+<Base titulo="Seminários do Pr. Jayro Kaillo" descricao="Simpósios, seminários e conferências do Pr. Jayro Kaillo sobre liderança, casamento, evangelismo e Bíblia.">
   <section class="faixa titulo">
     <h1>Seminários e conferências</h1>
-    <p class="abre">Programas para líderes, famílias e a igreja inteira.</p>
+    <p class="abre">Programas para líderes, casais e a igreja inteira.</p>
   </section>
-  {seminarios.map(({ id, data, Texto }) => (
+  {seminarios.map(({ id, data, Texto, livro }) => (
     <article class="faixa seminario" id={id}>
       <header>
         <h2>{data.titulo}</h2>
         <p>{data.formato}. {data.publico}.</p>
+        {livro && (
+          <a class="base" href={`${LIVRARIA}/livro/${livro.id}`}>
+            <Image src={livro.data.capa} alt="" widths={[260, 520]} sizes="260px" />
+            Ver o livro na Livraria
+          </a>
+        )}
       </header>
       <div>
         <Texto />
         <h3>O que é tratado</h3>
         <ul>{data.temas.map((tema) => <li>{tema}</li>)}</ul>
-        <a href="#convite" data-ocasiao={id}>Convidar para {data.titulo}</a>
+        <a class="chamar" href="#convite" data-ocasiao={id}>Convidar para {data.titulo}</a>
       </div>
     </article>
   ))}

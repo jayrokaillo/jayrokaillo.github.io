@@ -1,5 +1,5 @@
 ---
-ordem: 4
+ordem: 3
 titulo: Ide e Fazei Discípulos
 formato: Seminário
 publico: Para toda a igreja

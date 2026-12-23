@@ -7,8 +7,14 @@
   },
   {
     "id": "seminarios",
-    "pergunta": "Quais dos cinco eventos o pastor ainda oferece, e os resumos novos estão corretos?",
+    "pergunta": "Os resumos de Liderando em Tempos Difíceis, Ide e Fazei Discípulos e Edificados pela Palavra estão corretos? Em 23/12/2026 o pastor tirou Na Casa do Odre e trocou Família Melhor por Viva um Casamento com Sucesso, sem comentar os outros.",
     "impedePublicar": true,
+    "resolvida": false
+  },
+  {
+    "id": "casamento",
+    "pergunta": "Viva um Casamento com Sucesso: o resumo está correto? O texto vem da introdução, do prefácio e da contracapa do livro, e os temas são os sete capítulos.",
+    "impedePublicar": false,
     "resolvida": false
   },
   {
@@ -19,7 +25,7 @@
   },
   {
     "id": "biografia",
-    "pergunta": "O pastor confere a página Sobre: cargos, países e tempo de ministério?",
+    "pergunta": "O pastor confere a página Sobre, refeita em 23/12/2026 a partir do currículo dele?",
     "impedePublicar": true,
     "resolvida": false
   },
@@ -27,23 +33,26 @@
     "id": "funcao",
     "pergunta": "Qual é a função atual? O site antigo diz pastor em Guamaré numa página e diretor do DEPEM em outra. Por ora, o site não diz.",
     "impedePublicar": false,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "Pastor presidente e supervisor do campo em Ceará-Mirim desde 2024, segundo o currículo."
   },
   {
     "id": "paises",
     "pergunta": "Itália e Chile entram na lista de países? Cada um aparece em só uma das fontes. Por ora, ficaram de fora.",
     "impedePublicar": false,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "Lista do currículo, com Chile, Itália, Estados Unidos e Inglaterra."
   },
   {
     "id": "convencoes",
     "pergunta": "Pode citar a filiação à CEMADERN e à CGADB? Só a Livraria cita.",
     "impedePublicar": false,
-    "resolvida": false
+    "resolvida": true,
+    "resposta": "Sim, as duas estão no currículo."
   },
   {
     "id": "livros",
-    "pergunta": "Uma Visita no Deserto, Liderando em Tempos Difíceis, Educação: Teus Filhos em Tuas Mãos, Família Melhor e Edificados pela Palavra ainda estão disponíveis? Não estão na Livraria e ficaram de fora.",
+    "pergunta": "Uma Visita no Deserto, Educação: Teus Filhos em Tuas Mãos e Liderança Eficaz em Tempos Difíceis estão no currículo, mas não na Livraria. Ainda são vendidos? Por ora, ficaram de fora.",
     "impedePublicar": false,
     "resolvida": false
   },
@@ -58,5 +67,12 @@
     "pergunta": "Podemos citar os outros palestrantes dos seminários? Por ora, ficaram de fora.",
     "impedePublicar": false,
     "resolvida": false
+  },
+  {
+    "id": "teologia",
+    "pergunta": "Bacharel em Teologia ou curso avançado? O currículo diz as duas coisas.",
+    "impedePublicar": false,
+    "resolvida": true,
+    "resposta": "Bacharel em Teologia, confirmado pelo Victor em 23/12/2026."
   }
 ]

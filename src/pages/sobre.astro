@@ -5,24 +5,46 @@ import retrato from '../assets/retrato.jpg';
 import multidao from '../assets/multidao.jpg';
 import praca from '../assets/praca.jpg';
 
-const paises = ['Angola', 'Equador', 'Espanha', 'França', 'Guiné‑Bissau', 'Japão', 'Peru', 'Portugal', 'Senegal', 'Venezuela'];
+const paises = [
+  'Angola', 'Chile', 'Equador', 'Espanha', 'Estados Unidos', 'França', 'Guiné‑Bissau',
+  'Inglaterra', 'Itália', 'Japão', 'Peru', 'Portugal', 'Senegal', 'Venezuela',
+];
+const trajetoria = [
+  ['Desde 2024', 'Pastor presidente e supervisor do campo', 'Ceará-Mirim, RN'],
+  ['2019 a 2023', 'Pastor presidente', 'Guamaré, RN'],
+  ['2014 a 2019', 'Diretor do Departamento de Evangelismo e Missões (DEPEM)', 'Natal e todo o RN'],
+  ['2007 a 2013', 'Coordenador geral de Evangelismo', 'Natal e todo o RN'],
+  ['2004 a 2007', 'Pastor auxiliar e secretário de Evangelismo e Missões', 'Ananindeua, PA'],
+  ['2002 a 2004', 'Pastor auxiliar e presidente da União de Mocidade (UMADEN)', 'Natal, RN'],
+  ['1999 a 2002', 'Pastor titular', 'Tibau do Norte, RN'],
+  ['1997 e 1998', 'Pastor auxiliar', 'Pacajus, CE, e Mossoró, RN'],
+  ['1995 e 1996', 'Pastor titular', 'Pipa e São Gonçalo do Amarante, RN'],
+  ['1988 a 1994', 'Cooperador, evangelista e dirigente de congregação', 'Natal, RN'],
+];
 ---
 
 <Base titulo="Sobre o Pr. Jayro Kaillo" descricao="Quem é o Pr. Jayro Kaillo: ministério, formação, família e países onde pregou.">
   <section class="faixa sobre">
     <div>
       <h1>Sobre o pastor</h1>
-      <p class="abre">Jayro Kaillo é ministro do Evangelho, licenciado em Pedagogia e com curso avançado em Teologia. É casado com Socorro Kaillo e pai de Victor e Wesley.</p>
-      <p>Pastoreou igrejas no Rio Grande do Norte, seu estado de origem, e foi pastor auxiliar na Assembleia de Deus em Ananindeua, no Pará.</p>
-      <p>Presidiu a UMADEN, a União de Mocidade da Assembleia de Deus em Natal, e dirigiu o DEPEM, o Departamento de Evangelismo e Missões da Assembleia de Deus no Rio Grande do Norte.</p>
-      <p>Prega em eventos de evangelismo e de edificação da igreja, e dá seminários de missões e para jovens, famílias e obreiros.</p>
+      <p class="abre">Jayro Kaillo é pastor presidente da Assembleia de Deus em Ceará-Mirim, no Rio Grande do Norte, e supervisor do campo. Prega desde 1988.</p>
+      <p>É licenciado em Pedagogia, bacharel em Teologia e terapeuta de casais. Como ministro do Evangelho, é membro da CEMADERN, a convenção de ministros da Assembleia de Deus no estado, e da CGADB, a convenção geral no Brasil.</p>
+      <p>Fala sobre família, juventude e liderança em congressos, seminários, simpósios e escolas bíblicas de obreiros, e prega em campanhas evangelísticas.</p>
+      <p>É casado com Socorro Kaillo e pai de Victor e Wesley.</p>
     </div>
     <Image src={retrato} alt="Pr. Jayro Kaillo ao microfone" widths={[280, 420]} sizes="(max-width: 860px) 60vw, 380px" loading="eager" />
   </section>
 
+  <section class="faixa nevoa">
+    <h2>Trajetória na Assembleia de Deus</h2>
+    <ol class="trajetoria">
+      {trajetoria.map(([anos, cargo, lugar]) => <li><span>{anos}</span><strong>{cargo}</strong><span>{lugar}</span></li>)}
+    </ol>
+  </section>
+
   <section class="faixa noite">
     <h2>Onde já pregou</h2>
-    <p class="paises">Em todo o Brasil e em {paises.slice(0, -1).join(', ')} e {paises.at(-1)}.</p>
+    <p class="paises">Em todos os estados do Brasil e em países como {paises.slice(0, -1).join(', ')} e {paises.at(-1)}.</p>
   </section>
 
   <div class="par faixa">

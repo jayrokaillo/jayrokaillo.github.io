@@ -20,7 +20,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 500; line-height: 1.1; let
 h1 { font-size: clamp(42px, 6vw, 76px); }
 h2 { font-size: clamp(30px, 3.6vw, 46px); }
 p { margin: 16px 0 0; max-width: 62ch; }
-ul { list-style: none; margin: 0; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
 img { display: block; max-width: 100%; height: auto; }
 figure, blockquote { margin: 0; }
 a { color: var(--cortina); text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -82,6 +82,9 @@ a:hover { text-decoration-thickness: 2px; }
 .titulo:not(:last-child) { padding-bottom: 0; }
 .sobre { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .sobre h1 { margin-bottom: 28px; }
+.trajetoria { margin-top: 32px; }
+.trajetoria li { display: grid; grid-template-columns: 140px minmax(0, 1fr) 280px; gap: 2px 32px; align-items: baseline; padding: 14px 0; border-top: 1px solid #b9c8c5; color: var(--suave); }
+.trajetoria strong { font-weight: 600; color: var(--tinta); }
 .paises { font: 400 clamp(23px, 2.8vw, 34px)/1.4 var(--titulo); max-width: 30em; }
 .par { display: grid; grid-template-columns: 58fr 42fr; gap: 16px; padding-bottom: 0; }
 .par img { width: 100%; height: clamp(220px, 32vw, 400px); object-fit: cover; }
@@ -92,7 +95,10 @@ a:hover { text-decoration-thickness: 2px; }
 .seminario + .seminario { padding-top: 0; }
 .seminario header p { color: var(--suave); }
 .seminario h3 { font: 600 18px var(--texto); letter-spacing: 0; margin-top: 28px; }
-.seminario ul { list-style: disc; padding-left: 1.1em; margin: 8px 0 20px; }
+.seminario .base { display: block; width: 260px; max-width: 100%; margin-top: 24px; }
+.seminario .base img { width: 100%; margin-bottom: 10px; }
+.seminario .chamar { display: inline-block; margin-top: 20px; }
+.seminario ul { list-style: disc; padding-left: 1.1em; margin: 8px 0 0; }
 .seminario li { padding: 3px 0; }
 .seminario li::marker { color: var(--cortina); }
 
@@ -112,6 +118,7 @@ a:hover { text-decoration-thickness: 2px; }
   .abertura > div > * { margin-left: 0; }
   .programa li { grid-template-columns: auto 1fr; gap: 4px 14px; }
   .programa a { grid-column: 1 / -1; }
+  .trajetoria li { grid-template-columns: minmax(0, 1fr); }
   .sobre, .vivendo, .seminario, .mensagem, .convite, .par { grid-template-columns: minmax(0, 1fr); }
   .sobre img { grid-row: 1; width: 60%; }
 }

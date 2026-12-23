@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -25,6 +25,8 @@ const seminarios = defineCollection({
     formato: z.enum(['Simpósio', 'Seminário', 'Conferência']),
     publico: z.string(),
     temas: z.array(z.string()).min(1),
+    // Livro em que o evento se baseia: aparece ao lado, com link para a Livraria.
+    livro: reference('livros').optional(),
   }),
 });
 
