@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Livro from '../componentes/Livro.astro';
 import Video from '../componentes/Video.astro';
-import { CONVITE } from '../dados/site';
 import abertura from '../assets/abertura.jpg';
 import pregando from '../assets/pregando.jpg';
 
@@ -12,15 +11,14 @@ const seminarios = (await getCollection('seminarios')).sort((a, b) => a.data.ord
 const livros = (await getCollection('livros', ({ data }) => data.naLivraria)).sort((a, b) => a.data.ordem - b.data.ordem).slice(0, 4);
 ---
 
-<Base titulo="Pr. Jayro Kaillo" descricao="Pregações, seminários e livros do Pr. Jayro Kaillo. Convide o pastor para a sua igreja.">
+<Base titulo="Pr. Jayro Kaillo" descricao="Pregações, seminários e livros do Pr. Jayro Kaillo.">
   <section class="abertura">
     <Image src={abertura} alt="Pr. Jayro Kaillo, de terno e gravata, com os olhos fechados e o rosto erguido" widths={[640, 960, 1440, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="faixa">
       <h1>Pr. Jayro Kaillo</h1>
       <p>Desde 1988 prega a Palavra de Deus em todos os estados do Brasil e em outros países.</p>
       <div class="acoes">
-        <a class="botao" href={CONVITE} target="_blank" rel="noopener">Convidar o pastor</a>
-        <a href="/seminarios/">Ver os seminários</a>
+        <a class="botao" href="/seminarios/">Ver os seminários</a>
       </div>
     </div>
   </section>

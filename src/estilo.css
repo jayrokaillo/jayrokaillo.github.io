@@ -40,7 +40,6 @@ a:hover { text-decoration-thickness: 2px; }
 .topo a:hover, .topo [aria-current] { text-decoration: underline; }
 .topo .marca { font: 500 23px var(--titulo); white-space: nowrap; }
 .topo nav { display: flex; gap: clamp(18px, 3vw, 36px); }
-.topo .convidar { color: var(--gravata); }
 
 .abertura { position: relative; }
 .abertura > img { width: 100%; height: min(78vh, 56vw); min-height: 540px; object-fit: cover; object-position: 0 22%; }
@@ -49,7 +48,6 @@ a:hover { text-decoration-thickness: 2px; }
 .abertura > div > * { margin-left: 56%; }
 .abertura p { font-size: 21px; line-height: 1.45; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 32px; }
-.acoes a:not(.botao) { color: #fff; padding: 12px 0; }
 
 .programa { margin-top: 36px; border-top: 1px solid var(--fio); }
 .programa li { display: grid; grid-template-columns: minmax(0, 1fr) 130px 260px; gap: 4px 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--fio); color: var(--suave); }
@@ -96,7 +94,6 @@ a:hover { text-decoration-thickness: 2px; }
 .seminario h3 { font: 600 18px var(--texto); letter-spacing: 0; margin-top: 28px; }
 .seminario figure { margin: 24px 0 0; }
 .seminario .capa { max-width: 260px; margin-bottom: 12px; }
-.seminario .chamar { display: inline-block; margin-top: 20px; }
 .seminario ul { list-style: disc; padding-left: 1.1em; margin: 8px 0 0; }
 .seminario li { padding: 3px 0; }
 .seminario li::marker { color: var(--cortina); }

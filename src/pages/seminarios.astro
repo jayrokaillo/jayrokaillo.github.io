@@ -2,7 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Capa from '../componentes/Capa.astro';
-import { LIVRARIA, noWhatsapp } from '../dados/site';
+import { LIVRARIA } from '../dados/site';
 
 const seminarios = await Promise.all(
   (await getCollection('seminarios'))
@@ -39,7 +39,6 @@ const seminarios = await Promise.all(
         <Texto />
         <h3>O que é tratado</h3>
         <ul>{data.temas.map((tema) => <li>{tema}</li>)}</ul>
-        <a class="chamar" href={noWhatsapp(`Olá, pastor Jayro. Quero convidá-lo para a nossa igreja. Evento: ${data.titulo}.`)} target="_blank" rel="noopener">Convidar para {data.titulo}</a>
       </div>
     </article>
   ))}
